@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>فاتورة مبيعات</title>
+  <style>
+    :body{font-family:Tahoma,Arial,sans-serif}
+    :root{--purple:#5d3c6e;--line:#dde1ea;--muted:#697083;--bg:#f2f3f7}
+    *{box-sizing:border-box}
+    body{margin:0;background:var(--bg);color:#292b36;font-family:Tajawal,Tahoma,Arial,sans-serif}
+    .app{max-width:1500px;margin:auto;padding:10px}
+    .card{background:#fff;border:1px solid var(--line);border-radius:10px;margin-bottom:10px}
+    .header{height:42px;padding:5px 8px;display:flex;align-items:center;justify-content:space-between}
+    h1{font-size:18px;margin:0}
+    .status{border:1.5px solid #2f6fe0;color:#2f6fe0;border-radius:6px;padding:5px 14px}
+    .top{display:grid;grid-template-columns:minmax(0,1fr) 320px;gap:12px;padding:12px}
+    .grid{display:grid;grid-template-columns:repeat(12,1fr);gap:8px 10px}
+    label{display:block;font-size:13px;color:#44485a;font-weight:700;margin-bottom:4px}
+    .span2{grid-column:span 2}.span3{grid-column:span 3}.span6{grid-column:span 6}
+    input,select{width:100%;height:32px;border:1px solid #d7dae4;border-radius:6px;padding:0 8px;background:white;color:#292b36;font-family:inherit}
+    .side{text-align:center}
+    .total{background:#f5f6fa;border:1px solid var(--line);border-radius:8px;padding:8px}
+    .total strong{display:block;font-size:34px}
+    .toolbar{padding:7px 8px 0;display:flex;justify-content:space-between;align-items:center;gap:8px}
+    .tabs{display:flex}.tab{padding:8px 18px;color:var(--muted);border-radius:6px 6px 0 0}.tab.active{background:#f1f2f6;color:#222;border-bottom:3px solid var(--purple)}
+    button{font-family:inherit;cursor:pointer}
+    .tools{display:flex;gap:6px}.tools button{height:30px;border:1px solid #d7dae4;border-radius:5px;background:#fff;padding:0 10px}
+    .table-wrap{overflow:auto;margin:8px}
+    table{border-collapse:collapse;width:100%;min-width:1050px}
+    th{background:var(--purple);color:#fff;height:38px;padding:6px;border-left:1px solid #ffffff33}
+    td{border:1px solid #ececf1;height:38px;padding:3px}
+    td input{border:1px solid transparent;height:30px;text-align:center}
+    td input:focus{border-color:#2f6fe0}
+    .summary{display:grid;grid-template-columns:550px 1fr;border-top:1px solid var(--line);background:#f8f9fb}
+    .pay{padding:8px;border-left:1px solid var(--line)}
+    .pay-row{display:grid;grid-template-columns:82px 1fr 55px;gap:6px;align-items:center;margin:4px 0}
+    .stats{display:grid;grid-template-columns:repeat(3,1fr);align-items:center;text-align:center}
+    .stat{border-left:1px solid var(--line);padding:10px}.stat span{display:block;color:var(--muted);font-size:13px}.stat strong{display:block;font-size:18px;margin-top:4px}
+    .actions{display:flex;align-items:center;justify-content:space-between;padding:12px}
+    .action-list{display:flex;gap:12px}.action-list button{border:0;background:none;display:flex;flex-direction:column;align-items:center;gap:4px;color:#444}
+    .new{color:#2f6fe0!important}.delete{color:#d94a40!important}
+    .notice{position:fixed;bottom:20px;left:20px;background:#333044;color:#fff;border-radius:8px;padding:10px 16px;opacity:0;transition:.2s}
+    .notice.show{opacity:1}
+    @media(max-width:900px){.top{grid-template-columns:1fr}.summary{grid-template-columns:1fr}.pay{border-left:0;border-bottom:1px solid var(--line)}.grid{grid-template-columns:repeat(2,1fr)}.span2,.span3,.span6{grid-column:span 1}.stats{grid-template-columns:repeat(2,1fr)}}
+    @media(max-width:600px){.toolbar,.actions{align-items:flex-start;flex-direction:column}.action-list{flex-wrap:wrap}.tools{flex-wrap:wrap}.top{padding:8px}.header h1{font-size:15px}}
+  </style>
+</head>
+<body>
+<main class="app">
+  <header class="header"><h1>فاتورة مبيعات - الفرع الرئيسي</h1><div class="status">صادرة</div></header>
+  <section class="card top">
+    <div class="grid">
+      <div class="span2"><label>الرقم</label><input id="invoiceNo"></div>
+      <div class="span2"><label>الرقم الفرعي</label><input></div>
+      <div class="span2"><label>الرقم المرجعي</label><input></div>
+      <div class="span3"><label>تاريخ الفاتورة</label><input id="invoiceDate" value="15/12/2026"></div>
+      <div class="span3"><label>الفرع</label><input value="1- الفرع الرئيسي"></div>
+      <div class="span6"><label>العميل</label><input id="customer" value="اختيار العميل"></div>
+      <div class="span3"><label>نوع التعامل</label><select><option>نقدي</option><option>أجل</option></select></div>
+      <div class="span3"><label>السعر</label><input value="سعر بيع 1"></div>
+      <div class="span3"><label>المستودع</label><input id="warehouse" value="1- المخزن الرئيسي"></div>
+      <div class="span3"><label>الحساب النقدي</label><input value="11101 - الصندوق الرئيسي"></div>
+      <div class="span3"><label>المندوب</label><input></div>
+      <div class="span3"><label>مركز التكلفة</label><input></div>
+    </div>
+    <aside class="side">
+      <div class="total"><div>الإجمالي النهائي</div><strong id="finalTotal">0.00</strong><div>ريال سعودي</div></div>
+      <p>بواسطة: <strong>مدير عام</strong></p>
+      <label>التصميم</label><select><option>التصميم القياسي</option></select>
+    </aside>
+  </section>
+  <section class="card">
+    <div class="toolbar">
+      <div class="tabs"><div class="tab active">الأصناف</div><div class="tab">المصاريف</div><div class="tab">شروط السداد</div></div>
+      <div class="tools"><button id="addItem">+ إضافة صنف</button><button id="printBtn">طباعة</button></div>
+    </div>
+    <div class="table-wrap">
+      <table id="itemsTable">
+        <thead><tr><th>الباركود</th><th>اسم الصنف</th><th>الوحدة</th><th>الكمية</th><th>كمية مجانية</th><th>السعر</th><th>الإجمالي</th><th>الخصم</th><th>الضريبة %</th><th>الصافي</th><th></th></tr></thead>
+        <tbody></tbody>
+      </table>
+    </div>
+    <div class="summary">
+      <div class="pay">
+        <div class="pay-row"><label>المبلغ</label><input id="paid" value="0.00"><span></span></div>
+        <div class="pay-row"><label>خصم %</label><input id="discountPercent" value="0"><span></span></div>
+        <div class="pay-row"><label>إضافي %</label><input id="extraPercent" value="0"><span></span></div>
+        <div class="pay-row"><label>ملاحظات</label><input id="notes"><span></span></div>
+      </div>
+      <div class="stats">
+        <div class="stat"><span>عدد الأصناف</span><strong id="itemCount">0</strong></div>
+        <div class="stat"><span>الكميات</span><strong id="quantities">0.00</strong></div>
+        <div class="stat"><span>مصاريف أخرى</span><strong>0.00</strong></div>
+        <div class="stat"><span>الضريبة</span><strong id="taxTotal">0.00</strong></div>
+        <div class="stat"><span>إجمالي الخصم</span><strong id="discountTotal">0.00</strong></div>
+        <div class="stat"><span>الإجمالي قبل الضريبة</span><strong id="beforeTax">0.00</strong></div>
+      </div>
+    </div>
+  </section>
+  <footer class="card actions">
+    <div class="action-list">
+      <button id="newInvoice">فاتورة جديدة</button>
+      <button id="saveInvoice" class="new">حفظ</button>
+      <button id="deleteInvoice" class="delete">حذف الفاتورة</button>
+      <button id="copyInvoice">نسخ الفاتورة</button>
+    </div>
+  </footer>
+</main>
+<div id="notice" class="notice"></div>
+<script>
+const tbody=document.querySelector("#itemsTable tbody");
+const num=v=>{const n=Number(String(v||"").replace(/,/g,"").trim());return Number.isFinite(n)?n:0};
+const money=v=>num(v).toLocaleString("en-US",{minimumFractionDigits:2,maximumFractionDigits:2});
+function notify(msg){const n=document.querySelector("#notice");n.textContent=msg;n.classList.add("show");clearTimeout(n.timer);n.timer=setTimeout(()=>n.classList.remove("show"),2200)}
+function addRow(values={}){
+ const tr=document.createElement("tr");
+ const fields=[["barcode",""],["name",""],["unit","قطعة"],["qty","1"],["free","0"],["price","0"],["gross","0.00"],["discount","0"],["tax","15"],["net","0.00"]];
+ fields.forEach(([key,value])=>{const td=document.createElement("td");const input=document.createElement("input");input.value=values[key]??value;input.dataset.field=key;if(["gross","net"].includes(key))input.readOnly=true;td.append(input);tr.append(td)});
+ const td=document.createElement("td");const del=document.createElement("button");del.textContent="×";del.style.cssText="border:0;background:none;color:#d94a40;font-size:20px";del.onclick=()=>{tr.remove();calculate()};td.append(del);tr.append(td);tbody.append(tr);calculate();
+}
+function calculate(){
+ let count=0,qty=0,gross=0,discount=0,tax=0,net=0;
+ tbody.querySelectorAll("tr").forEach(tr=>{
+  const get=k=>num(tr.querySelector(`[data-field="${k}"]`)?.value);
+  const name=tr.querySelector('[data-field="name"]')?.value.trim();
+  const quantity=get("qty"),price=get("price"),line=quantity*price,disc=Math.min(line,get("discount")),taxable=line-disc,taxes=taxable*get("tax")/100,lineNet=taxable+taxes;
+  tr.querySelector('[data-field="gross"]').value=money(line);tr.querySelector('[data-field="net"]').value=money(lineNet);
+  if(name||price||quantity)count++;qty+=quantity+get("free");gross+=line;discount+=disc;tax+=taxes;net+=lineNet;
+ });
+ const discPercent=num(document.querySelector("#discountPercent").value),extraPercent=num(document.querySelector("#extraPercent").value);
+ const invoiceDiscount=net*discPercent/100,extra=(net-invoiceDiscount)*extraPercent/100,final=Math.max(0,net-invoiceDiscount+extra);
+ document.querySelector("#finalTotal").textContent=money(final);document.querySelector("#itemCount").textContent=count;document.querySelector("#quantities").textContent=money(qty);document.querySelector("#taxTotal").textContent=money(tax);document.querySelector("#discountTotal").textContent=money(discount+invoiceDiscount);document.querySelector("#beforeTax").textContent=money(gross-discount);
+}
+document.querySelector("#addItem").onclick=()=>addRow();
+tbody.addEventListener("input",calculate);
+document.querySelectorAll("#discountPercent,#extraPercent").forEach(i=>i.addEventListener("input",calculate));
+document.querySelector("#newInvoice").onclick=()=>{tbody.innerHTML="";for(let i=0;i<6;i++)addRow();document.querySelector("#invoiceNo").value="";document.querySelector("#customer").value="اختيار العميل";document.querySelector("#discountPercent").value="0";document.querySelector("#extraPercent").value="0";notify("تم تجهيز فاتورة جديدة")};
+document.querySelector("#saveInvoice").onclick=()=>{const data={invoiceNo:document.querySelector("#invoiceNo").value,customer:document.querySelector("#customer").value,total:document.querySelector("#finalTotal").textContent,rows:[...tbody.rows].map(tr=>[...tr.querySelectorAll("input")].reduce((o,i)=>{o[i.dataset.field]=i.value;return o},{}))};localStorage.setItem("sales-invoice-draft",JSON.stringify(data));notify("تم حفظ الفاتورة على هذا الجهاز")};
+document.querySelector("#deleteInvoice").onclick=()=>{if(confirm("هل تريد حذف بيانات الفاتورة؟"))document.querySelector("#newInvoice").click()};
+document.querySelector("#copyInvoice").onclick=async()=>{try{await navigator.clipboard.writeText(location.href);notify("تم نسخ رابط الصفحة")}catch{notify("تعذر النسخ")}};
+document.querySelector("#printBtn").onclick=()=>window.print();
+for(let i=0;i<6;i++)addRow();
+const saved=JSON.parse(localStorage.getItem("sales-invoice-draft")||"null");if(saved?.rows?.length){tbody.innerHTML="";saved.rows.forEach(addRow);document.querySelector("#invoiceNo").value=saved.invoiceNo||"";document.querySelector("#customer").value=saved.customer||"اختيار العميل"}calculate();
+</script>
+</body>
+</html>
